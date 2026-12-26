@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>How airplanes fly</title>
+<meta name="claude:search" content="An interactive picture book for children, about ages 7 to 10, that explains how airplanes fly. Olive the penguin asks questions while readers lift flaps, tilt a wing in a wind tunnel, race air over a wing, steer a plane and fly through rings. Bright cut-paper style storybook and science game for iPad.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Grandstander:wght@700;800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#17264a;--red:#e8412f;--yel:#ffc936;--cream:#fff6df}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--ink);color:var(--ink);font:20px/1.5 Andika,"Trebuchet MS",sans-serif;overflow:hidden;display:flex;flex-direction:column;-webkit-user-select:none;user-select:none;-webkit-text-size-adjust:100%}
+#book{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:none}
+#book::-webkit-scrollbar{display:none}
+.pg{flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:grid;grid-template-columns:minmax(0,37fr) minmax(0,63fr);background:var(--c);overflow:hidden;contain:paint}
+.txt{padding:max(28px,env(safe-area-inset-top)) clamp(18px,2.6vw,44px) 24px max(clamp(18px,2.8vw,48px),env(safe-area-inset-left));overflow-y:auto;display:flex;flex-direction:column;justify-content:safe center;gap:14px}
+.txt>*{flex:none}
+h1,h2{font-family:Grandstander,"Trebuchet MS",sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(31px,3.7vw,50px)}
+p{margin:0;font-size:clamp(17px,1.75vw,22px);max-width:34em}
+.lit{color:#fff}
+.ask{background:var(--ink);color:#fff;border-radius:22px;padding:12px 18px;font-size:clamp(16px,1.6vw,20px)}
+.stage{position:relative;display:flex;flex-direction:column;overflow:hidden;border-radius:44px 0 0 44px;background:var(--s)}
+.art{flex:1;min-height:0;position:relative}
+.art svg,.art canvas{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.art canvas{pointer-events:none}
+.ctl{position:relative;display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;justify-content:center;padding:12px 22px 16px;background:var(--ink);color:#fff;font-weight:700;font-size:18px}
+.ctl label{flex:1 1 210px;max-width:420px;display:block}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;touch-action:manipulation}
+:focus-visible{outline:4px solid #fff;outline-offset:2px;box-shadow:0 0 0 8px var(--ink)}
+.b{min-height:52px;padding:8px 22px;border-radius:26px;background:var(--yel);color:var(--ink);font-weight:700;box-shadow:0 5px 0 #c98d0c}
+.b:active{transform:translateY(4px);box-shadow:0 1px 0 #c98d0c}
+.b[aria-pressed=true]{background:#fff;box-shadow:0 5px 0 #9fb0cf}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:48px;margin:0;background:none;touch-action:none;cursor:grab;display:block}
+input::-webkit-slider-runnable-track{height:14px;border-radius:7px;background:#5a6da0}
+input::-moz-range-track{height:14px;border-radius:7px;background:#5a6da0}
+input::-webkit-slider-thumb{-webkit-appearance:none;width:46px;height:46px;margin-top:-16px;border-radius:50%;background:var(--yel);border:5px solid #fff}
+input::-moz-range-thumb{width:36px;height:36px;border-radius:50%;background:var(--yel);border:5px solid #fff}
+/* flaps */
+.flaps{display:grid;gap:16px;perspective:1100px}
+.flap{position:relative;display:block;width:100%;padding:0;text-align:left;border-radius:20px;background:var(--cream);color:var(--ink);min-height:96px;box-shadow:0 7px 0 rgba(23,38,74,.28)}
+.flap .in{display:flex;flex-direction:column;justify-content:center;height:100%;padding:16px 18px;font-size:clamp(16px,1.55vw,19px);line-height:1.4}
+.flap .cov{position:absolute;inset:0;border-radius:20px;background:var(--f,var(--red));color:var(--fc,#fff);display:flex;align-items:center;justify-content:center;gap:14px;padding:12px 16px;text-align:center;font:800 clamp(20px,2vw,26px)/1.12 Grandstander,sans-serif;transform-origin:50% 0;transition:transform .6s cubic-bezier(.3,1.3,.5,1);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flap .cov::after{content:"";position:absolute;right:0;bottom:0;width:38px;height:38px;border-radius:20px 0 20px 0;background:var(--cream);box-shadow:-3px -3px 0 rgba(23,38,74,.2)}
+.flap[aria-expanded=true] .cov{transform:rotateX(98deg)}
+.flap[aria-expanded=false] .in{visibility:hidden}
+.big{position:absolute;inset:0;padding:clamp(16px,3vw,40px);grid-template-columns:repeat(2,minmax(0,1fr));align-content:stretch}
+.big .cov svg{position:static;width:46%;height:72%;flex:none}
+/* cover */
+#p0{display:block;position:relative;background:#ff8a5c}
+#p0 svg{position:absolute;inset:0;width:100%;height:100%}
+#p0 .t{position:absolute;left:max(6vw,20px);top:max(6vh,24px);width:min(56%,620px);color:var(--ink);pointer-events:none}
+h1{font-size:clamp(46px,8vw,108px);line-height:.92}
+#p0 .t p{max-width:14em;margin:16px 0 20px;font-weight:700}
+#p0 .b{pointer-events:auto;font-size:22px}
+/* nav */
+nav{flex:none;height:calc(68px + env(safe-area-inset-bottom));padding:0 max(14px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(14px,env(safe-area-inset-left));display:flex;align-items:center;gap:10px;color:#fff;background:var(--ink);border-top:3px solid #33477c}
+nav button{min-height:48px;min-width:48px;padding:0 16px;border-radius:24px;font-weight:700;font-size:17px;background:#33477c;white-space:nowrap}
+nav #next{background:var(--red)}nav button:disabled{opacity:.35}
+#way{flex:1;position:relative;height:48px}
+#way::before{content:"";position:absolute;left:0;right:0;top:25px;border-top:4px dotted #7d8fbd}
+#way svg{position:absolute;top:4px;width:52px;height:40px;margin-left:-26px;transition:left .5s}
+#num{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.zone{touch-action:none;cursor:grab}
+svg text{font-family:Grandstander,sans-serif;font-weight:800}
+.push{cursor:pointer;outline:none}.push:focus{box-shadow:none}.push:focus-visible text{text-decoration:underline}
+details{background:var(--cream);border-radius:18px;padding:12px 18px;font-size:16px;line-height:1.45;-webkit-user-select:text;user-select:text}
+summary{font-weight:700;min-height:30px;cursor:pointer}details p{font-size:16px;margin-top:8px}details a{color:#0b5a86}
+@keyframes spin{50%{transform:scaleY(.12)}}.prop{animation:spin .16s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes bob{50%{transform:translateY(-14px)}}.bob{animation:bob 4s ease-in-out infinite}
+@media(max-aspect-ratio:1/1){
+ .pg{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,56fr) minmax(0,44fr)}
+ .stage{grid-row:1;border-radius:0 0 44px 44px}.txt{grid-row:2;padding-top:18px;justify-content:safe center}
+ .pg.tall{grid-template-rows:minmax(0,60fr) minmax(0,40fr)}
+ p{font-size:clamp(17px,2.6vw,23px)}h2{font-size:clamp(28px,5.4vw,50px)}.flap .in{font-size:clamp(15px,2.2vw,19px)}.ask{font-size:clamp(16px,2.3vw,20px)}
+ #p0 .t{width:auto;right:20px}h1{font-size:clamp(52px,13vw,120px)}
+}
+@media(max-width:620px){#way{visibility:hidden}.flap .cov::after{width:24px;height:24px}nav button{padding:0 12px;font-size:15px}nav{gap:6px}.ctl{padding:8px 14px 12px;gap:4px 14px;font-size:16px}.flap .cov{font-size:18px}.big{gap:10px;padding:14px}.big .in{padding:10px 12px;font-size:14px;line-height:1.3}.stage{border-radius:0 0 28px 28px}
+ .big .cov{flex-direction:column;gap:4px}.big .cov svg{height:50%;width:60%}}
+@media(prefers-reduced-motion:reduce){.prop,.bob{animation:none}.flap .cov,#way svg{transition:none}}
+</style></head><body>
+<!-- THE WORDS: every page of the story is one <section> below. Change any sentence here; nothing else depends on it. -->
+<main id="book">
+
+<section class="pg" id="p0" aria-label="Cover">
+ <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" id="cover" aria-hidden="true"></svg>
+ <div class="t"><h1>How airplanes fly</h1><p>A book to tilt, poke and test, with Olive the penguin</p><button class="b" id="start">Start the story</button></div>
+</section>
+
+<section class="pg" style="--c:#ffc936;--s:#ffe9ae">
+ <div class="txt"><h2>Olive has a heavy question</h2>
+ <p>Olive loves watching airplanes. But today she is frowning.</p>
+ <p>“That jumbo jet is huge,” she says. “And air is just… air. <b>So what is holding it up?</b>”</p>
+ <p class="ask" id="elsay" aria-live="polite">First, make a guess. How many elephants weigh as much as a full jumbo jet?</p></div>
+ <div class="stage"><div class="art"><svg viewBox="0 0 800 700" id="see" role="img" aria-label="A seesaw with a jumbo jet on one side and elephants on the other"></svg></div>
+ <div class="ctl" id="elb"><button class="b" data-n="5">5 elephants</button><button class="b" data-n="20">20 elephants</button><button class="b" data-n="65">65 elephants</button></div></div>
+</section>
+
+<section class="pg tall" style="--c:#2fb5b0;--s:#0f6f7d">
+ <div class="txt"><h2>Air is not nothing</h2>
+ <p>You can’t see air, so it is easy to think nothing is there.</p>
+ <p>But air is made of tiny, tiny bits, far too small to see. They zoom about and bump into everything, even you, all day long.</p>
+ <p class="ask">Lift the four flaps. Before each one, say what you think is underneath.</p></div>
+ <div class="stage"><div class="art"><div class="flaps big" id="airflaps"></div></div></div>
+</section>
+
+<section class="pg" style="--c:#ff8a5c;--s:#ffd9a0">
+ <div class="txt"><h2>Stick out a flipper</h2>
+ <p>Olive’s dad is driving, so Olive holds her flipper out in the wind. She tilts it up a little. Whoosh! Up it goes.</p>
+ <p>Her flipper bends the wind <b>down</b>. And when you push air down, the air pushes you <b>up</b>.</p>
+ <p class="ask" id="handsay" aria-live="polite">Drag Olive’s flipper up and down to tilt it. Watch the wind behind it.</p></div>
+ <div class="stage"><div class="art zone" id="handart"><svg viewBox="0 0 800 700" id="hand"></svg><canvas id="handc"></canvas></div>
+ <div class="ctl"><label for="hang">Tilt the flipper<input id="hang" type="range" min="-14" max="14" step=".5" value="0"></label></div></div>
+</section>
+
+<section class="pg" style="--c:#8fd3ff;--s:#164a8a">
+ <div class="txt"><h2>A wing is a wind-bender</h2>
+ <p>This is a wing, sliced like bread so you can see inside. The dashes are moving air.</p>
+ <p>The wing turns the air downward. The air pushes the wing upward. That upward push is called <b>lift</b>.</p>
+ <p class="ask" id="wsay" aria-live="polite">Can you lift Olive to the star? You will need speed and tilt. What happens if you tilt too far?</p></div>
+ <div class="stage"><div class="art"><svg viewBox="0 0 800 700" id="wing"></svg><canvas id="wingc"></canvas><svg viewBox="0 0 800 700" style="pointer-events:none"><rect x="24" y="26" width="270" height="80" rx="20" fill="#0f2d58"/><text x="44" y="60" fill="#8fd3ff" font-size="24">Wind blows this way</text><path d="M46 82h210l-12-10m12 10l-12 10" stroke="#8fd3ff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+ <div class="ctl"><label for="wspd">Wind speed<input id="wspd" type="range" min="10" max="100" value="45"></label><label for="wang">Wing tilt<input id="wang" type="range" min="0" max="24" step=".5" value="3"></label><button class="b" id="wpush" aria-pressed="false">Show air pushing</button></div></div>
+</section>
+
+<section class="pg" style="--c:#ff6b57;--s:#2a1f55">
+ <div class="txt"><h2>Don’t believe it. Test it!</h2>
+ <p>Lots of books say this: “The top of a wing is longer, so the air on top must hurry to <b>meet the bottom air at the back</b>.”</p>
+ <p>Olive asks, “Who says they have to meet?”</p>
+ <p class="ask" id="racesay" aria-live="polite">Two bits of air start side by side. Which one gets to the back of the wing first? Pick, then watch the race.</p></div>
+ <div class="stage"><div class="art"><svg viewBox="0 0 800 700" id="race"></svg><canvas id="racec"></canvas></div>
+ <div class="ctl" id="raceb"><button class="b" data-g="top">Top wins</button><button class="b" data-g="tie">It’s a tie</button><button class="b" data-g="bot">Bottom wins</button></div></div>
+</section>
+
+<section class="pg" style="--c:#b7e07a;--s:#7cd0f2">
+ <div class="txt"><h2>Four pushes and pulls</h2>
+ <p>A flying plane is in a tug-of-war with four sides.</p>
+ <p><b>Lift</b> pushes up. <b>Weight</b> pulls down. <b>Thrust</b>, from the engine, pulls forward. <b>Drag</b> is the air pushing back.</p>
+ <p class="ask" id="fsay" aria-live="polite">Tap an arrow to make it stronger. Where does the plane go?</p></div>
+ <div class="stage"><div class="art"><svg viewBox="0 0 800 700" id="forces"></svg></div></div>
+</section>
+
+<section class="pg" style="--c:#ffc936;--s:#f79a5b">
+ <div class="txt"><h2>How do you turn a plane?</h2>
+ <p>There is no road in the sky to steer on. So a pilot bends the wind instead!</p>
+ <p>Little doors on the wings and tail tilt up or down. Each one gives the air a nudge, and the air nudges back.</p>
+ <p class="ask" id="stsay" aria-live="polite">Drag the stick. Watch the red doors on the wings and the blue doors on the tail.</p></div>
+ <div class="stage"><div class="art zone"><svg viewBox="0 0 800 700" id="steer"></svg></div></div>
+</section>
+
+<section class="pg" style="--c:#e9c48b;--s:#a9dcef">
+ <div class="txt"><h2>Two brothers who checked</h2>
+ <p>In 1901 Orville and Wilbur Wright had a problem. Their gliders made far less lift than the numbers said they should.</p>
+ <div class="flaps"><button class="flap" aria-expanded="false" style="--f:#0f6f7d"><span class="in">They asked, “What if a number is wrong?” They built a wind tunnel in their bicycle shop and tested about 200 little wings. One number that people had been copying for over 100 years really was wrong!</span><span class="cov">So what did they do?</span></button></div>
+ <p class="ask" id="wrsay" aria-live="polite">On December 17, 1903, they flew. Tap “Fly!” to see how far. This is how long it really took.</p></div>
+ <div class="stage"><div class="art"><svg viewBox="0 0 800 700" id="wright"></svg></div><div class="ctl"><button class="b" id="wfly">Fly!</button></div></div>
+</section>
+
+<section class="pg" style="--c:#8fd3ff;--s:#5cc3ee">
+ <div class="txt"><h2>Your turn, Captain!</h2>
+ <p>Use what you found out:</p>
+ <p><b>1.</b> Push the power up and go fast.<br><b>2.</b> Tilt the nose up a little.<br><b>3.</b> Too steep? Point the nose down again.</p>
+ <p class="ask" id="gsay" aria-live="polite">Fly through 5 gold rings.</p></div>
+ <div class="stage"><div class="art"><svg viewBox="0 0 800 700" id="game"></svg></div>
+ <div class="ctl"><label for="gpow">Power<input id="gpow" type="range" min="0" max="100" value="0"></label><label for="gnose">Nose tilt<input id="gnose" type="range" min="-12" max="24" step=".5" value="0"></label><button class="b" id="greset">Start again</button></div></div>
+</section>
+
+<section class="pg" style="--c:#2fb5b0;--s:#0d4c86">
+ <div class="txt"><h2>Olive’s secret</h2>
+ <p>Penguins can’t fly in the air. Their wings are too small to push enough of it.</p>
+ <p>But water is about 800 times heavier than air. In water, small stiff wings are just right.</p>
+ <p>“So I <b>am</b> a flyer,” says Olive. “I just fly in the sea!”</p>
+ <p class="ask" id="ssay" aria-live="polite">Tap the water to send Olive flying after the fish.</p></div>
+ <div class="stage"><div class="art zone" id="seaart"><svg viewBox="0 0 800 700" id="sea"></svg></div></div>
+</section>
+
+<section class="pg tall" style="--c:#ffc936;--s:#e8412f">
+ <div class="txt"><h2>Big questions</h2>
+ <p>Olive says a good question is better than a quick answer. Think first. Then lift.</p>
+ <p class="ask">What did you believe before this book that you don’t believe now?</p>
+ <details><summary>For grown-ups</summary>
+ <p>Lift can be explained by the wing turning air downward (Newton) or by lower pressure above and higher pressure below (Bernoulli). They are two descriptions of the same event, and both are right. The popular claim that air above and below must meet at the back is false.</p>
+ <p>The wing pages compute smooth airflow around a real wing shape. The messy air at steep tilt, the lift needed to raise Olive and the flying game are simplified.</p>
+ <p>Weights: a fully loaded Boeing 747-400 (397 tonnes) and a 6-tonne male African elephant.</p>
+ <p>Sources: <a href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/bernoulli-and-newton">NASA on lift</a>, <a href="https://www.grc.nasa.gov/WWW/k-12/VirtualAero/BottleRocket/airplane/wrong1.html">NASA on the wrong theory</a>, <a href="https://www.nps.gov/articles/wright-brothers.htm">National Park Service on the Wrights</a>.</p></details></div>
+ <div class="stage"><div class="art"><div class="flaps big" id="qflaps"></div></div></div>
+</section>
+</main>
+
+<nav aria-label="Book controls"><button id="prev">Back</button><button id="read" hidden>Read to me</button><div id="way" aria-hidden="true"></div><span id="num" aria-live="polite"></span><button id="snd" aria-pressed="true">Sound on</button><button id="next">Next</button></nav>
+
+<script>
+{
+const $=i=>document.getElementById(i),INK='#17264a',clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),D=Math.PI/180;
+const pages=[...document.querySelectorAll('.pg')],ticks={};let cur=0;
+const say=(i,t)=>{if($(i).textContent!==t)$(i).textContent=t};
+
+/* ---------- sound ---------- */
+let ac,sound=true;
+const tone=(f,d=.15,to=f,type='sine',v=.12)=>{if(!sound)return;try{ac??=new (window.AudioContext||webkitAudioContext)();ac.resume();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start();o.stop(t+d)}catch{}};
+const pop=()=>tone(320,.14,720),yay=()=>[523,659,784,1047].forEach((f,i)=>setTimeout(()=>tone(f,.22,f,'triangle'),i*95)),low=()=>tone(260,.3,130,'triangle');
+
+/* ---------- drawings ---------- */
+const olive=(x,y,s=1,o={})=>`<g transform="translate(${x} ${y}) scale(${s})" ${o.id?`id="${o.id}"`:''}>
+ <path d="M-26 62q-14 8-16 14h30zM26 62q14 8 16 14h-30z" fill="#f08a1d"/>
+ <path d="M0-78c34 0 42 30 44 62 3 48-10 86-44 86s-47-38-44-86c2-32 10-62 44-62z" fill="#24365f"/>
+ <path d="M14-76c24 6 28 32 30 60 3 48-10 86-44 86 30-14 34-90 14-146z" fill="${INK}"/>
+ <path d="M0-50c10-14 30-6 28 12-1 10-5 14-3 26 6 44-6 72-25 72s-31-28-25-72c2-12-2-16-3-26-2-18 18-26 28-12z" fill="#fff6df"/>
+ <circle cx="-12" cy="-36" r="5" fill="${INK}"/><circle cx="12" cy="-36" r="5" fill="${INK}"/><circle cx="-10" cy="-38" r="1.7" fill="#fff"/><circle cx="14" cy="-38" r="1.7" fill="#fff"/>
+ <path d="M-9-27h18l-9 13z" fill="#ffa42b"/><path d="M0-14l9-13h-9z" fill="#e07a10"/>
+ ${o.goggles===false?'':'<path d="M-41-58q41-17 82 0" stroke="#7a3f22" stroke-width="9" fill="none"/><circle cx="-15" cy="-65" r="13" fill="#bfeaff" stroke="#ffc936" stroke-width="5"/><circle cx="15" cy="-65" r="13" fill="#bfeaff" stroke="#ffc936" stroke-width="5"/>'}
+ <path d="M-36-8q36 16 72 0v12q-36 16-72 0z" fill="#e8412f"/><path d="M20 2l22 26-14 4-18-24z" fill="#c32d1e"/>
+ ${o.wings===false?'':`<path class="wl" d="M-40-12c-22 14-28 44-22 62 14-6 22-26 24-40z" fill="#24365f"/><path class="wr" d="M40-12c22 14 28 44 22 62-14-6-22-26-24-40z" fill="${INK}"/>`}</g>`;
+const head=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-34 44c-6-60 0-92 34-92s40 32 34 92z" fill="#24365f"/><path d="M6-12c8-12 24-6 24 8 0 20-4 28-4 48H4c-4-20-6-40 2-56z" fill="#fff6df"/><circle cx="17" cy="0" r="5" fill="${INK}"/><path d="M28 4l24 8-24 7z" fill="#ffa42b"/><path d="M-34-22q34-14 68 0" stroke="#7a3f22" stroke-width="8" fill="none"/><circle cx="16" cy="-27" r="12" fill="#bfeaff" stroke="#ffc936" stroke-width="5"/><path d="M-36 26q36 14 70 0v12h-70z" fill="#e8412f"/></g>`;
+const plane=(x,y,s=1,id='')=>`<g transform="translate(${x} ${y}) scale(${s})"><g ${id?`id="${id}"`:''}>
+ <path d="M-168-6l-26-72q28-6 42 10l34 56z" fill="#c32d1e"/>${head(-6,-62,.86)}
+ <path d="M-186-14C-110-34-60-38 10-38h70c40 0 58 20 58 42s-20 44-60 46C0 56-90 34-186 6z" fill="#e8412f"/>
+ <path d="M-186-4C-90 24 0 34 137 10c-4 22-24 38-59 40C0 56-90 34-186 6z" fill="#b92a1c"/>
+ <path d="M-150-14C-80-22 20-20 132-14l4 12C40-8-60-8-160-4z" fill="#fff6df"/>
+ <path d="M26-38q10-30 34-32l-10 32z" fill="#bfeaff"/>
+ <path d="M-196-20h64q10 8 0 14h-64q-10-7 0-14z" fill="#ffc936"/>
+ <path d="M-64 8h120q22 10 0 22H-50q-34-6-14-22z" fill="#ffc936"/><path d="M-72 20q0 8 22 10H56q14-4 14-10z" fill="#d99a10"/>
+ <path d="M50 46l14 34M74 46L64 80" stroke="${INK}" stroke-width="7"/><circle cx="64" cy="84" r="17" fill="${INK}"/><circle cx="64" cy="84" r="7" fill="#c9d3e8"/><circle cx="-172" cy="20" r="8" fill="${INK}"/>
+ <path d="M136-12q22 4 22 16t-22 16z" fill="#ffc936"/><ellipse class="prop" cx="154" cy="4" rx="7" ry="66" fill="${INK}" opacity=".8"/></g></g>`;
+const jumbo=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M232-14L270-120h42l-10 112z" fill="#0f8f9c"/><path d="M286-120h26l-10 112h-20z" fill="#0b6f7a"/>
+ <path d="M-300 6c6-28 40-40 66-58 22-16 50-22 90-22 44 0 60 20 100 24h210c60 0 110 14 140 30-30 36-110 56-190 56h-340c-50 0-82-10-76-30z" fill="#fff"/><path d="M-300 8c30 14 300 20 598-20-40 32-110 48-182 48h-340c-50 0-80-10-76-28z" fill="#cddbe9"/>
+ <path d="M-262-20l22-16h24l-8 18z" fill="${INK}"/>${[...Array(18)].map((_,i)=>`<circle cx="${-190+i*22}" cy="-12" r="5" fill="#2f5d8c"/>`).join('')}${[...Array(6)].map((_,i)=>`<circle cx="${-186+i*18}" cy="-48" r="4.5" fill="#2f5d8c"/>`).join('')}
+ <path d="M-40 14L120 78h60L70 10z" fill="#9fb4cb"/><rect x="-10" y="34" width="66" height="28" rx="13" fill="#0f8f9c"/><rect x="66" y="56" width="58" height="25" rx="12" fill="#0f8f9c"/><path d="M220-8l70 22h30l-40-26z" fill="#9fb4cb"/></g>`;
+const cloud=(x,y,s=1,f='#fff',o=1)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M-90 30a30 30 0 0 1 6-58 44 44 0 0 1 78-22 38 38 0 0 1 64 22 30 30 0 0 1 26 58z" fill="${f}" opacity="${o}"/>`;
+const sky=(id,a,b,h=700)=>`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect x="-900" y="-900" width="2600" height="${900+h}" fill="${a}"/><rect x="-900" y="0" width="2600" height="${h}" fill="url(#${id})"/>`;
+const arrow=(l,w,c)=>`<path d="M${-w/2} 0V${-l+w*.8}H${-w}L0 ${-l-w*.4} ${w} ${-l+w*.8}H${w/2}V0z" fill="${c}"/>`;
+
+/* ---------- cover ---------- */
+$('cover').innerHTML=`<defs><linearGradient id="cv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a5c"/><stop offset="1" stop-color="#ffd76a"/></linearGradient></defs><rect y="-900" x="-600" width="2400" height="1000" fill="#ff8a5c"/><rect x="-600" y="0" width="2400" height="820" fill="url(#cv)"/>
+ <circle cx="830" cy="520" r="230" fill="#fff0b3"/>${cloud(1010,230,1.3,'#ffe3c4')}${cloud(120,560,1.5,'#ffc79a')}
+ <path d="M-600 640q300-120 620-30t560-30 620 40v200H-600z" fill="#f0744d"/><path d="M-600 700q400-90 800-20t1200-30v170H-600z" fill="#0f8f9c"/><path d="M-600 750q500-60 1000-14t1000-20v110H-600z" fill="#0b6573"/>
+ <path d="M-600 560Q200 760 560 500" stroke="#fff6df" stroke-width="7" stroke-dasharray="4 24" stroke-linecap="round" fill="none"/>
+ <g class="bob"><g id="cvp" style="cursor:pointer">${plane(800,480,1.32,'cvi')}</g></g>${cloud(1090,650,1.3,'#fff6df')}`;
+let loop=9;$('cvp').onclick=()=>{loop=0;tone(180,.9,520,'sawtooth',.05)};
+ticks[0]=dt=>{if(loop<1){loop=Math.min(1,loop+dt/1.3);const e=loop<.5?2*loop*loop:1-2*(1-loop)**2,a=e*2*Math.PI;$('cvi').setAttribute('transform',loop<1?`translate(${Math.sin(a)*90} ${-(1-Math.cos(a))*90}) rotate(${-e*360})`:'')}};
+
+/* ---------- elephants ---------- */
+$('see').innerHTML=sky('sk1','#ffdf8c','#fff3cf',560)+cloud(150,110,.9,'#fff')+cloud(420,170,.7,'#fff')+`<rect x="-900" y="560" width="2600" height="800" fill="#5da04a"/><path d="M-900 590h2600" stroke="#4b8a3b" stroke-width="14"/>
+ <defs><g id="el"><path d="M-17 8h9v13h-9zM4 8h9v13H4z" fill="#6b6596"/><ellipse cx="-2" cy="0" rx="20" ry="14" fill="#8a84b8"/><circle cx="17" cy="-6" r="10" fill="#8a84b8"/><path d="M24-4q8 6 4 20" stroke="#8a84b8" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="11" cy="-6" rx="6" ry="9" fill="#a49fd0"/><circle cx="20" cy="-8" r="1.6" fill="${INK}"/></g></defs>
+ <path d="M400 430l70 150H330z" fill="#e8412f"/><path d="M400 430l70 150h-50z" fill="#b92a1c"/><g id="beam"><rect x="20" y="418" width="760" height="22" rx="11" fill="#7a3f22"/>${jumbo(205,376,.5)}<g id="els"></g></g><circle cx="400" cy="430" r="13" fill="#ffc936"/>${olive(400,605,.85)}`;
+let tilt=-9,tiltTo=-9;
+$('elb').onclick=e=>{const n=+e.target.dataset?.n;if(!n)return;tiltTo=n>60?0:n>10?-7:-9;const cols=n>10?10:5;
+ $('els').innerHTML=[...Array(n)].map((_,i)=>`<use href="#el" x="0" y="0" transform="translate(${622-cols*16+(i%cols)*33} ${400-Math.floor(i/cols)*37}) scale(.8)"/>`).join('');
+ if(n>60){yay();say('elsay','Yes, they balance! A full jumbo jet weighs about as much as 65 big elephants. And it stays up on air. How?')}else{low();say('elsay',n>10?'Twenty elephants, and the jet still sinks down. Not even close! Try another number.':'Five elephants hardly move it. The jet is much heavier. Try another number.')}};
+ticks[1]=dt=>{tilt+=(tiltTo-tilt)*Math.min(1,dt*3);$('beam').setAttribute('transform',`rotate(${tilt} 400 430)`)};
+
+/* ---------- flaps ---------- */
+const mk=(f,c,t,pic,fc='#fff')=>`<button class="flap" aria-expanded="false" style="--f:${c};--fc:${fc}"><span class="in">${t}</span><span class="cov">${pic?`<svg viewBox="0 0 100 100" aria-hidden="true">${pic}</svg>`:''}<span>${f}</span></span></button>`;
+$('airflaps').innerHTML=[
+ ['Is this jar empty?','#ff8a5c','No! It is packed with air. Push an upside-down cup straight down into a bowl of water. The air inside keeps the water out.','<rect x="24" y="8" width="52" height="14" rx="4" fill="#ffc936"/><path d="M28 22h44q10 8 10 20v40q0 12-12 12H30q-12 0-12-12V42q0-12 10-20z" fill="#d9f5ff"/><path d="M28 40v38" stroke="#fff" stroke-width="7" stroke-linecap="round"/>',INK],
+ ['Does air weigh anything?','#ffc936','Yes! All the air in a small classroom weighs about as much as two grown-ups.','<path d="M50 20v66M26 88h48" stroke="#17264a" stroke-width="7"/><path d="M14 34l72-14" stroke="#17264a" stroke-width="6"/><circle cx="16" cy="54" r="15" fill="#e8412f"/><path d="M74 24l-10 26h26z" fill="#fff"/>',INK],
+ ['Can air push?','#e8412f','Yes! Wind is moving air. It can push a sailboat across the sea, and it can knock down trees.','<path d="M8 78h84L78 94H22z" fill="#ffc936"/><path d="M48 8v66" stroke="#17264a" stroke-width="6"/><path d="M53 10q40 28 34 60H53z" fill="#fff6df"/><path d="M43 22q-24 22-26 48h26z" fill="#8fd3ff"/>'],
+ ['Is air pushing on you now?','#17264a','Yes, hard, on every side at once! You don’t notice, because your body pushes back just as much.','<g transform="translate(50 52) scale(.56)">'+olive(0,0,1)+'</g>']
+].map(a=>mk(...a)).join('');
+$('qflaps').innerHTML=[
+ ['Can a plane fly upside down?','#164a8a','Yes, some can! The pilot tilts the wing so that it still pushes air down. If a curved top were the whole secret, this could never work.'],
+ ['What if the engine stops?','#ffc936','The plane doesn’t drop like a stone. It becomes a glider. It slides gently downhill, and that keeps air moving over the wings.','',INK],
+ ['Paper planes have flat wings. Why do they fly?','#0f8f9c','Because a flat wing with a little tilt bends air down too. Shape helps a wing work better, but tilt does a lot of the job.'],
+ ['How could you test it yourself?','#fff6df','Fold a paper plane. Throw it 5 times. Now bend up the back edges and throw it 5 more. Change only one thing at a time, or you won’t know what did it!','',INK]
+].map(a=>mk(...a)).join('');
+document.addEventListener('click',e=>{const f=e.target.closest('.flap');if(f){const o=f.getAttribute('aria-expanded')!=='true';f.setAttribute('aria-expanded',o);o?pop():tone(500,.12,260)}});
+
+/* ---------- airflow: smooth flow around a Joukowski wing, lift set by the Kutta condition ----------
+   Screen units: the wind goes right, y is up, the wing is about 4 long and centred on 0. */
+const DT=.085;
+const foil=(cx,cy,deg,gk=1)=>{const a=deg*D,R=Math.hypot(1-cx,cy),G=4*Math.PI*R*Math.sin(a+Math.asin(cy/R))*gk,ca=Math.cos(a),sa=Math.sin(a);
+ const w=(x,y)=>{const X=x-cx,Y=y-cy,r2=X*X+Y*Y,r4=r2*r2; /* e^-ia - e^ia R²/Z² + iG/(2πZ) */
+  const p=(X*X-Y*Y)/r4*R*R,q=-2*X*Y/r4*R*R,k=G/(2*Math.PI*r2);return[ca-(ca*p-sa*q)+k*Y,-sa-(ca*q+sa*p)+k*X]};
+ const dj=(x,y)=>{const r2=x*x+y*y,r4=r2*r2;return[1-(x*x-y*y)/r4,2*x*y/r4]};
+ const toS=(x,y)=>{const r=x*x+y*y,X=x+x/r,Y=y-y/r;return[X*ca+Y*sa,-X*sa+Y*ca]};
+ const toZ=(sx,sy)=>{const X=sx*ca-sy*sa,Y=sx*sa+sy*ca,A=X*X-Y*Y-4,B=2*X*Y,m=Math.hypot(A,B);let u=Math.sqrt((m+A)/2),v=Math.sqrt(Math.max(0,(m-A)/2))*(B<0?-1:1);if(u*X+v*Y<0){u=-u;v=-v}return[(X+u)/2,(Y+v)/2]};
+ const rate=(x,y)=>{const[W,V]=w(x,y),[c,d]=dj(x,y),m=Math.max(.05,c*c+d*d);return[W/m,-V/m]};
+ const line=(sx,sy)=>{const N=Math.round((6-1.7*sx)/DT);let[x,y]=toZ(sx,sy);const o=[];for(let i=0;i<N;i++){o.push(toS(x,y));const h=DT/3;for(let j=0;j<3;j++){const[a1,b1]=rate(x,y),[a2,b2]=rate(x+a1*h/2,y+b1*h/2);x+=a2*h;y+=b2*h;const X=x-cx,Y=y-cy,r=Math.hypot(X,Y);if(r<R*1.004){x=cx+X/r*R*1.004;y=cy+Y/r*R*1.004}}}return o};
+ const above=(sx,sy)=>{let[x,y]=toZ(sx,sy);for(let i=0;i<900&&x<cx;i++){const[a1,b1]=rate(x,y);x+=a1*.03;y+=b1*.03}return y>cy};
+ const surf=n=>[...Array(n)].map((_,i)=>{const t=i/n*2*Math.PI,x=cx+R*Math.cos(t),y=cy+R*Math.sin(t),[W,V]=w(x,y),[c,d]=dj(x,y);return{p:toS(x,y),q:toS(cx+R*1.02*Math.cos(t),cy+R*1.02*Math.sin(t)),cp:1-(W*W+V*V)/Math.max(.04,c*c+d*d)}});
+ const split=sx=>{let lo=-6,hi=6;for(let i=0;i<26;i++){const m=(lo+hi)/2;above(sx,m)?hi=m:lo=m}return(lo+hi)/2};
+ return{line,surf,split,toS}};
+const cl=d=>d<=15?.25+d*.1:Math.max(.55,1.75-(d-15)*.35);
+const ctx=(cv)=>{const b=cv.parentElement.getBoundingClientRect(),r=Math.min(devicePixelRatio||1,2),W=Math.round(b.width*r),H=Math.round(b.height*r);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}const g=cv.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);const s=Math.min(W/800,H/700);g.setTransform(s,0,0,s,(W-800*s)/2,(H-700*s)/2);return g};
+const streak=(g,L,at,X,Y,k,col,len,mess,t)=>{if(at<1||at>L.length-2)return;const i0=Math.max(0,Math.floor(at-len)),i1=Math.floor(at);g.beginPath();for(let i=i0;i<=i1;i++){let[x,y]=L[i];if(mess&&x>-1){const m=Math.min(1.2,(x+1)*.3)*mess;y+=m*(.55+Math.sin(x*3.1+t*7+mess*9)*.55);x+=m*Math.cos(x*4+t*6)*.4}g[i===i0?'moveTo':'lineTo'](X+x*k,Y-y*k)}g.strokeStyle=col;g.stroke()};
+const wind=(g,Ls,t,X,Y,k,o)=>{g.lineCap='round';g.lineJoin='round';g.lineWidth=o.w||6;Ls.forEach((L,j)=>{const gap=30,off=(t/DT+(j*11)%gap)%gap;for(let a=off;a<L.p.length;a+=gap)streak(g,L.p,a,X,Y,k,o.col(L),o.len||5,o.stall&&L.s>0&&L.s<2?(2-L.s)*.55*o.stall:0,t)})};
+const seeds=(f,step,from=-11)=>{const s0=f.split(from),r=[];for(let y=-12;y<12;y+=step)r.push({s:y+step/2,p:f.line(from,s0+y+step/2)});return r};
+
+/* flipper out of the car */
+$('hand').innerHTML=sky('sk3','#ffb46b','#ffe3b0',560)+`<circle cx="640" cy="130" r="64" fill="#fff0b3"/><path d="M-900 560V440q300-110 700 0t800-40 1100 60v100z" fill="#f28a55"/><path d="M-900 560v-60q500-60 1000 0t1600-10v70z" fill="#d96a42"/><rect x="-900" y="560" width="2600" height="900" fill="#4d4f77"/><g id="road">${[...Array(16)].map((_,i)=>`<rect x="${-900+i*180}" y="630" width="90" height="13" rx="6" fill="#ffe9ae"/>`).join('')}</g>
+ <path d="M190 400q20-150 120-160h210q90 0 130 160z" fill="#0f8f9c"/><path d="M240 396q14-110 80-118h70v118zM410 278h108q52 0 82 118H410z" fill="#d9f5ff"/><g transform="translate(320 352) scale(-.95 .95)">${head(0,0,1)}</g><g transform="translate(500 350) scale(-1 1)"><path d="M-40 46c-6-66 0-100 38-100s44 34 38 100z" fill="${INK}"/><path d="M8-14c9-12 26-6 26 8 0 20-4 30-4 52H6c-4-22-6-44 2-60z" fill="#fff6df"/><circle cx="20" cy="0" r="5" fill="${INK}"/><path d="M34 4l24 8-24 7z" fill="#ffa42b"/><path d="M-40-34q38-40 76 0l20 6H-40z" fill="#e8412f"/></g>
+ <path d="M80 480q0-70 90-82h500q60 10 60 70v50q0 24-24 24H104q-24 0-24-24z" fill="#13a5a9"/><path d="M80 490h650v28q0 24-24 24H104q-24 0-24-24z" fill="#0b7782"/><circle cx="108" cy="455" r="17" fill="#fff0b3"/><path d="M400 398v144" stroke="#0b7782" stroke-width="5"/>
+ ${[210,600].map(x=>`<circle cx="${x}" cy="545" r="54" fill="${INK}"/><circle cx="${x}" cy="545" r="25" fill="#ffe9ae"/>`).join('')}
+ <g id="harr"></g><rect class="zone" id="hz" x="180" y="250" width="440" height="280" fill="transparent"/>`;
+let ha=0,hs=0,hL=[],hK=null,ht=0;
+$('hang').oninput=e=>{ha=+e.target.value;say('handsay',ha>3?'Nose up: the wind is bent down, so the flipper is pushed up!':ha<-3?'Now the wind is bent up, so the flipper is pushed down. It works both ways!':'Flat flipper: the wind slides straight past. No push up, no push down.')};
+let hy=null;$('hz').onpointerdown=e=>{hy=[e.clientY,ha];$('hz').setPointerCapture(e.pointerId)};$('hz').onpointermove=e=>{if(!hy)return;$('hang').value=clamp(hy[1]+(hy[0]-e.clientY)*.16,-14,14);$('hang').oninput({target:$('hang')})};$('hz').onpointerup=$('hz').onpointercancel=()=>hy=null;
+let hf;
+ticks[3]=dt=>{ht+=dt*2.1;hs+=(ha-hs)*Math.min(1,dt*9);const q=Math.round(hs*4)/4;if(q!==hK){hK=q;hf=foil(-.07,0,q);hL=seeds(hf,.72,-20)}
+ $('road').setAttribute('transform',`translate(${(ht*150)%180} 0)`);
+ const Y=440-hs*4.5,g=ctx($('handc'));wind(g,hL,ht,330,Y,34,{w:5,len:6,col:()=>'rgba(255,255,255,.92)'});
+ const S=hf.surf(80);g.beginPath();S.forEach((s,i)=>g[i?'lineTo':'moveTo'](330+s.p[0]*34,Y-s.p[1]*34*1.5));g.closePath();g.fillStyle='#24365f';g.fill();g.lineWidth=5;g.strokeStyle='#fff6df';g.stroke();
+ const l=Math.abs(hs)*9;$('harr').innerHTML=l>18?`<g transform="translate(330 ${Y-(hs>0?26:-26)}) scale(1 ${hs>0?1:-1})">${arrow(l+24,34,'#e8412f')}</g>`:''};
+
+/* the wing */
+const star=(x,y,r,c)=>`<path d="${[...Array(10)].map((_,i)=>{const a=i*36*D-Math.PI/2,q=i%2?r*.45:r;return(i?'L':'M')+(x+q*Math.cos(a)).toFixed(1)+' '+(y+q*Math.sin(a)).toFixed(1)}).join('')}z" fill="${c}"/>`;
+$('wing').innerHTML=sky('sk4','#123c74','#2a6fb8')+`<path d="M-900 640h2600v800H-900z" fill="#0f2d58"/><rect x="392" y="60" width="16" height="590" rx="8" fill="#3f7fc4"/><g id="wst">${star(400,72,44,'#ffc936')}</g><g id="wol">${olive(400,0,.8)}</g>`;
+let wa=3,wv=45,wh=0,wK='',wL=[],wt=0,wf,wP=false,won=false;
+const wsay=()=>{if(wa>15.4)say('wsay','Too steep! The air can’t follow the wing any more. It tumbles, and the lift falls away. Pilots call this a stall. Tilt back down.');else if(won)say('wsay','You reached the star! Speed and tilt both make lift. Can you get there with less speed?');else if(wa>9&&wv<50)say('wsay','Good tilt! But slow wind can’t push much. Try more speed.');else if(wa<5&&wv>70)say('wsay','Lots of wind! Now try a bit more tilt.');else say('wsay','Can you lift Olive to the star? You will need speed and tilt. What happens if you tilt too far?')};
+$('wspd').oninput=e=>{wv=+e.target.value;won=false;wsay()};$('wang').oninput=e=>{wa=+e.target.value;won=false;wsay()};
+$('wpush').onclick=e=>{wP=!wP;e.target.setAttribute('aria-pressed',wP);e.target.textContent=wP?'Hide air pushing':'Show air pushing';pop();if(wP)say('wsay','Air pushes on every side of the wing. Look: tilt the wing and it pushes less on top and more underneath. So up it goes!');else wsay()};
+ticks[4]=dt=>{wt+=dt*(.5+wv/36);const st=wa>15?Math.min(1,(wa-15)/3):0,k=62,key=wa+'';if(key!==wK){wK=key;wf=foil(-.1,.09,wa,1-st*.55);wL=seeds(wf,.44)}
+ const L=clamp((wv/100)**2*cl(wa)/1.15,0,1.03);wh+=(L-wh)*Math.min(1,dt*2.2);const Y=555-wh*330+(st?Math.sin(wt*9)*5:0);
+ if(wh>.96&&!won&&!st){won=true;yay();wsay()}
+ $('wst').setAttribute('transform',won?'translate(400 72) scale(1.25) translate(-400 -72)':'');
+ $('wol').setAttribute('transform',`translate(0 ${Y-84-Math.sin(wa*D)*10}) rotate(${wa*.5} 400 60)`);
+ const g=ctx($('wingc'));wind(g,wL,wt,400,Y,k,{w:6,len:3+wv/16,stall:st,col:l=>st&&l.s>0&&l.s<2?'#ff9d8a':l.s>0?'#ffe38a':'#a9e4ff'});
+ const S=wf.surf(120);g.beginPath();S.forEach((s,i)=>g[i?'lineTo':'moveTo'](400+s.p[0]*k,Y-s.p[1]*k));g.closePath();g.fillStyle='#fff6df';g.fill();g.lineWidth=6;g.strokeStyle='#e8412f';g.stroke();
+ if(wP){g.lineWidth=5;g.strokeStyle=g.fillStyle='#ff5a45';let lx=99,ly=99;for(const s of S){if(Math.hypot(s.p[0]-lx,s.p[1]-ly)<.36)continue;[lx,ly]=s.p;let nx=s.q[0]-s.p[0],ny=s.q[1]-s.p[1],m=Math.hypot(nx,ny);if(m<1e-6)continue;nx/=m;ny/=m;const l=clamp(46+s.cp*24*(wv/70)**2*(st?.5:1),9,84),x=400+s.p[0]*k+nx*7,y=Y-s.p[1]*k-ny*7,ex=x+nx*l,ey=y-ny*l;g.beginPath();g.moveTo(ex,ey);g.lineTo(x+nx*9,y-ny*9);g.stroke();g.beginPath();g.moveTo(x,y);g.lineTo(x+nx*14-ny*8,y-ny*14-nx*8);g.lineTo(x+nx*14+ny*8,y-ny*14+nx*8);g.fill()}}};
+
+/* the race */
+$('race').innerHTML=sky('sk5','#2a1f55','#5a3a8c')+`<path d="M-900 640h2600v800H-900z" fill="#1e1640"/><text x="400" y="66" fill="#ffc936" font-size="32" text-anchor="middle">The great air race</text><path d="M722 130V600" stroke="#fff6df" stroke-width="8" stroke-dasharray="16 16"/><text x="722" y="116" fill="#fff6df" font-size="24" text-anchor="middle">Back of the wing</text>`;
+const rf=foil(-.1,.09,8),RK=136,RX=430,RY=370,sp=rf.split(-3.35),rTE=rf.toS(1,0)[0],mkR=d=>rf.line(-3.35,sp+d),rT=mkR(.2),rB=mkR(-.2),rAll=[];for(let d=-2.7;d<3;d+=.36)if(Math.abs(d)>.1)rAll.push(mkR(d));
+const fin=L=>L.findIndex(p=>p[0]>=rTE),fT=fin(rT),fB=fin(rB);let rt=-1,guess='';
+$('raceb').onclick=e=>{const g=e.target.dataset?.g;if(!g)return;guess=g;rt=0;tone(600,.3,600,'square',.05);say('racesay','They’re off! Keep your eye on the back of the wing.');for(const b of $('raceb').children)b.setAttribute('aria-pressed',b===e.target)};
+ticks[5]=dt=>{if(rt>=0&&rt<fB){rt=Math.min(fB,rt+dt*13);if(rt>=fB){(guess==='top'?yay:pop)();say('racesay',(guess==='top'?'You got it! ':'Surprise! ')+'The top air wins easily, and the two never meet up again. So “they have to meet” is wrong, even though it is in lots of books. The wing bends the air, and that makes the top air go faster.')}}
+ const g=ctx($('racec')),at=Math.max(rt,0),P=(L,i)=>{const a=Math.min(Math.floor(i),L.length-1),f=i-a,p=L[a],q=L[Math.min(a+1,L.length-1)];return[RX+(p[0]+(q[0]-p[0])*f)*RK,RY-(p[1]+(q[1]-p[1])*f)*RK]};
+ g.fillStyle='#b9a6ee';for(const L of rAll)for(const b of[0,3,6]){if(at<b)continue;const[x,y]=P(L,at-b);g.globalAlpha=1-b*.13;g.beginPath();g.arc(x,y,6,0,7);g.fill()}g.globalAlpha=1;
+ const S=rf.surf(120);g.beginPath();S.forEach((s,i)=>g[i?'lineTo':'moveTo'](RX+s.p[0]*RK,RY-s.p[1]*RK));g.closePath();g.fillStyle='#fff6df';g.fill();g.lineWidth=7;g.strokeStyle='#e8412f';g.stroke();
+ if(at>fT){const[x,y]=P(rT,fT);g.save();g.translate(x,y);g.fillStyle='#ffc936';g.beginPath();for(let i=0;i<10;i++){const a=i*36*D-Math.PI/2,q=i%2?17:36;g.lineTo(q*Math.cos(a),q*Math.sin(a))}g.fill();g.fillStyle='#17264a';g.font='800 20px Grandstander,sans-serif';g.textAlign='center';g.fillText('1st',0,8);g.restore()}g.lineCap='round';[[rT,'#ffc936','Top'],[rB,'#5fe0e6','Bottom']].forEach(([L,c,n],j)=>{g.strokeStyle=c;g.lineWidth=6;g.globalAlpha=.55;g.beginPath();for(let i=0;i<=at;i++){const[x,y]=P(L,i);g[i?'lineTo':'moveTo'](x,y)}g.stroke();g.globalAlpha=1;const[x,y]=P(L,at);g.fillStyle=c;g.beginPath();g.arc(x,y,17,0,7);g.fill();g.fillStyle='#17264a';g.beginPath();g.arc(x-5,y-3,2.6,0,7);g.arc(x+6,y-3,2.6,0,7);g.fill();g.fillStyle=c;g.font='800 25px Grandstander,sans-serif';g.textAlign='center';g.fillText(n,x,j?y+45:y-28)})};
+
+/* four forces */
+const FF=[['Lift',400,215,0,'#e8412f','Lift wins! The plane climbs.',0,-1],['Weight',400,505,180,'#5b4aa8','Weight wins! The plane sinks.',0,1],['Thrust',598,362,90,'#f08a1d','Thrust wins! The plane speeds up.',1,0],['Drag',188,362,-90,'#164a8a','Drag wins! The plane slows down.',-1,0]];
+$('forces').innerHTML=sky('sk6','#4bb8ea','#c5edfb')+`<g id="fcl">${[[60,150,1],[420,90,.7],[760,230,1.1],[180,560,1.2],[640,600,1]].map(c=>cloud(...c)).join('')}</g><g id="fpl">${plane(400,362,.98)}</g>`+FF.map((f,i)=>`<g class="push" data-i="${i}" role="button" tabindex="0" aria-label="${f[0]}"><rect x="${[320,320,590,60][i]}" y="${[30,500,290,290][i]}" width="${[160,160,170,150][i]}" height="${[190,190,150,150][i]}" fill="transparent"/><g class="ar"></g><text x="${[480,480,682,112][i]}" y="${[130,640,438,438][i]}" font-size="33" fill="${INK}" text-anchor="${i<2?'start':'middle'}">${f[0]}</text></g>`).join('');
+const fs=[0,0,0,0],pos=[0,0],fel=[...document.querySelectorAll('.push')];let ftm=0,fc=0,fseen=new Set;
+const fgo=i=>{fs[i]=1;ftm=2.2;fseen.add(i);tone([520,200,380,280][i],.4,[780,130,560,180][i],'triangle');say('fsay',FF[i][5])};
+fel.forEach((el,i)=>{el.onclick=()=>fgo(i);el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fgo(i)}}});
+ticks[6]=dt=>{if(ftm>0&&(ftm-=dt)<=0)say('fsay',fseen.size>3?'You tried all four! When every push has an equal push back, the plane flies along steadily, straight and level.':'Balanced again, so it flies steadily. Try another arrow.');
+ let tx=0,ty=0;fs.forEach((v,i)=>{if(ftm<=.6)fs[i]=v*Math.exp(-dt*5);tx+=fs[i]*FF[i][6]*42;ty+=fs[i]*FF[i][7]*44;fel[i].querySelector('.ar').innerHTML=`<g transform="translate(${FF[i][1]} ${FF[i][2]}) rotate(${FF[i][3]}) scale(${1+fs[i]*.35})">${arrow(i<2?100:88,42,FF[i][4])}</g>`});
+ pos[0]+=(tx-pos[0])*Math.min(1,dt*3);pos[1]+=(ty-pos[1])*Math.min(1,dt*3);$('fpl').setAttribute('transform',`translate(${pos[0]} ${pos[1]}) rotate(${pos[1]*.12} 400 362)`);
+ fc=(fc+dt*(70+(fs[2]-fs[3])*60))%1100;[...$('fcl').children].forEach((c,i)=>{const x=[60,420,760,180,640][i],y=[150,90,230,560,600][i];c.setAttribute('transform',`translate(${((x-fc+1400)%1100)-150} ${y}) scale(${[1,.7,1.1,1.2,1][i]})`)})};
+
+/* steering, seen from behind */
+$('steer').innerHTML=`<g id="hor">${sky('sk7','#f47b4a','#ffd48a',430)}<circle cx="560" cy="330" r="70" fill="#fff0b3"/>${cloud(120,240,1,'#ffe3c4')}${cloud(700,150,.8,'#ffe3c4')}<rect x="-1900" y="430" width="4600" height="1600" fill="#3f8f62"/><path d="M-1900 430q500-70 1000-10t900-20 900 20 1800 10v30h-4600z" fill="#2f7352"/><path d="M380 430h40l160 900H100z" fill="#5ec3d6"/></g>
+ <g id="spl"><path d="M-300-4L-30-22h60L300-4v14L30 26h-60L-300 10z" fill="#fff6df"/><path d="M-300 6L-30 18h60L300 6v5L30 26h-60L-300 11z" fill="#d8c79c"/>
+ <g id="aL" fill="#e8412f"><rect x="-282" y="-2" width="110" height="26" rx="5"/></g><g id="aR"><rect x="172" y="-2" width="110" height="26" rx="5" fill="#e8412f"/></g>
+ <circle r="58" fill="#13a5a9"/><path d="M0-58a58 58 0 0 1 0 116 74 74 0 0 0 0-116z" fill="#0b7782"/><path d="M-7-50L-4-136h8l3 86z" fill="#fff6df"/><path d="M-120-34h240v12h-240z" fill="#fff6df"/><rect id="eL" x="-116" y="-26" width="104" height="20" rx="4" fill="#164a8a"/><rect id="eR" x="12" y="-26" width="104" height="20" rx="4" fill="#164a8a"/></g>
+ <g id="pad" class="zone"><circle cx="400" cy="582" r="92" fill="${INK}"/><circle cx="400" cy="582" r="76" fill="#33477c"/><path d="M400 518l-11 14h22zM400 646l-11-14h22zM336 582l14-11v22zM464 582l-14-11v22z" fill="#8fa3d6"/><g id="knob"><circle cx="400" cy="582" r="36" fill="#b92a1c"/><circle cx="400" cy="577" r="34" fill="#e8412f"/></g></g>`;
+let jx=0,jy=0,held=false,px=0,py=0,rr=0;const svgP=(s,e)=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(s.getScreenCTM().inverse());return[p.x,p.y]};
+const jm=e=>{const[x,y]=svgP($('steer'),e);let a=(x-400)/52,b=(y-582)/52;const m=Math.max(1,Math.hypot(a,b));jx=a/m;jy=b/m;say('stsay',Math.abs(jx)>Math.abs(jy)?(jx>.2?'Red door up on the right, down on the left. The plane tips right, and its tilted lift pulls it right.':jx<-.2?'Red door up on the left, down on the right. The plane tips left, and its tilted lift pulls it left.':'Drag the stick further.'):jy>.2?'Pull back: the blue doors tilt up, air pushes the tail down, and the nose points up. Climb!':jy<-.2?'Push forward: the blue doors tilt down, the tail goes up, and the nose points down. Dive!':'Drag the stick further.')};
+$('pad').onpointerdown=e=>{held=true;$('pad').setPointerCapture(e.pointerId);jm(e)};$('pad').onpointermove=e=>held&&jm(e);$('pad').onpointerup=$('pad').onpointercancel=()=>held=false;
+ticks[7]=dt=>{if(!held){jx*=Math.exp(-dt*7);jy*=Math.exp(-dt*7)}rr+=(jx*32-rr)*Math.min(1,dt*3);px=clamp(px+Math.sin(rr*D)*300*dt-px*dt*.5,-150,150);py=clamp(py-jy*120*dt-py*dt*.5,-70,80);
+ $('knob').setAttribute('transform',`translate(${jx*40} ${jy*40})`);$('spl').setAttribute('transform',`translate(${400+px*.7} ${270-py*.7}) rotate(${rr}) scale(.92)`);$('hor').setAttribute('transform',`translate(${-px*.8} ${py*.9})`);
+ const dr=(id,v,h)=>{const el=$(id).tagName==='g'?$(id).firstElementChild:$(id),top=+(el.dataset.y??=el.getAttribute('y')),s=v*h;el.setAttribute('y',top+(s<0?s:0));el.setAttribute('height',(id[0]==='a'?26:20)+Math.abs(s))};dr('aL',jx,26);dr('aR',-jx,26);dr('eL',-jy,20);dr('eR',-jy,20)};
+
+/* the Wrights: 232 ft of jumbo jet is 600 units long, so 1 ft = 2.586 units */
+$('wright').innerHTML=sky('sk8','#8fd0ea','#e9f6ee',520)+cloud(640,90,.8)+cloud(120,120,.6)+`<path d="M-900 520v-40q300-70 600-20t500-10 600 10 900-20v80z" fill="#f2dcae"/><rect x="-900" y="520" width="2600" height="900" fill="#dcb271"/><path d="M-900 560q300-20 600 0t600-6 1300 6" stroke="#c89a56" stroke-width="7" fill="none"/>
+ ${jumbo(401,285,.98)}<text x="400" y="392" font-size="24" fill="${INK}" text-anchor="middle">A jumbo jet, 232 feet long</text>
+ <g stroke="${INK}" stroke-width="5"><path d="M95 590h310"/><path d="M95 578v24M405 578v24"/></g><text x="250" y="632" font-size="24" fill="${INK}" text-anchor="middle">First flight, 120 feet</text>
+ <g id="wfl"><g transform="translate(95 505)"><path d="M-26-16h36M-26 6h36" stroke="#fff6df" stroke-width="7" stroke-linecap="round"/><path d="M-22-16V6M6-16V6M-22-16L6 6" stroke="#7a3f22" stroke-width="2.5"/><path d="M10 2l24-6M34-10v10" stroke="#7a3f22" stroke-width="4"/><path d="M-26 0h-12M-38-12V8" stroke="#7a3f22" stroke-width="4"/><ellipse class="prop" cx="-30" cy="-5" rx="2" ry="11" fill="${INK}"/><path d="M-10 4h16" stroke="${INK}" stroke-width="6" stroke-linecap="round"/><path d="M-24 13h46" stroke="#7a3f22" stroke-width="4"/></g></g><text id="wtm" x="720" y="600" font-size="52" fill="${INK}" text-anchor="end">0 seconds</text>`;
+let wT=-1;$('wfly').onclick=()=>{wT=0;$('wfly').textContent='Fly again!';say('wrsay','Orville is lying on the wing. Count along with him!');tone(90,1.2,130,'sawtooth',.05)};
+ticks[8]=dt=>{if(wT<0||wT>=12)return;wT=Math.min(12,wT+dt);const p=wT/12;$('wfl').setAttribute('transform',`translate(${p*310} ${-Math.sin(p*Math.PI)*26*(1+.35*Math.sin(wT*2.1))})`);$('wtm').textContent=Math.floor(wT)+' seconds';if(wT>=12){yay();say('wrsay','Twelve seconds! It would not even reach from the nose of a jumbo jet to its tail. By the end of that day they had flown for 59 seconds.')}};
+
+/* the game */
+$('game').innerHTML=sky('sk9','#3fa9de','#c9effb')+`<g id="gfar"></g><g id="gw"></g><g id="gpl">${plane(0,0,.52,'gin')}</g><g id="gst"></g>`;
+$('gfar').innerHTML=[...Array(12)].map((_,i)=>cloud(i*230-600,90+(i*97)%260,.6+(i%3)*.25)).join('');
+let G;const reset=()=>{G={x:0,h:0,vx:0,vy:0,n:0,rings:[1100,1750,2400,3050,3700].map((x,i)=>({x,h:[130,220,330,250,360][i]})),got:0,end:0};$('gpow').value=0;$('gnose').value=0;draw();say('gsay','Push the power up to roll down the runway.')};
+const draw=()=>{$('gst').innerHTML=[...Array(5)].map((_,i)=>star(480+i*62,54,25,i<G.got?'#ffc936':'#2b86b8')).join('');
+ $('gw').innerHTML=`<rect x="-1200" y="590" width="30000" height="900" fill="#5da04a"/><rect x="-1200" y="590" width="30000" height="16" fill="#4b8a3b"/><rect x="-300" y="596" width="1300" height="34" fill="#4d4f77"/>${[...Array(12)].map((_,i)=>`<rect x="${-270+i*106}" y="610" width="54" height="6" fill="#fff6df"/>`).join('')}${[...Array(60)].map((_,i)=>`<path d="M${1100+i*190+(i*57)%90} 606l-26 0 26-${60+(i*31)%50} 26 ${60+(i*31)%50}z" fill="${i%2?'#2f7352':'#3b8a4f'}"/>`).join('')}${G.rings.map(r=>r.hit?'':`<ellipse cx="${r.x}" cy="${560-r.h}" rx="22" ry="68" fill="none" stroke="#d99a10" stroke-width="15"/><ellipse cx="${r.x-3}" cy="${560-r.h}" rx="22" ry="68" fill="none" stroke="#ffc936" stroke-width="9"/>`).join('')}`};
+$('greset').onclick=()=>{reset();pop()};reset();
+ticks[9]=dt=>{const T=+$('gpow').value/100*62,to=+$('gnose').value;G.n+=(to-G.n)*Math.min(1,dt*4);
+ const path=Math.atan2(G.vy,Math.max(G.vx,30))/D,al=G.n-path,c=al>16?.45:.25+al*.09,air=1-Math.max(0,G.h-330)/260,L=.00235*G.vx*G.vx*c*Math.max(.2,air);
+ G.vx=clamp(G.vx+(T-.00089*G.vx*G.vx*(al>16?1.7:1)-(G.vx>1&&!G.h?4:0)-60*G.vy/Math.max(G.vx,80)*.7)*dt,0,280);G.vy+=(L-60-G.vy*.25)*dt;G.vy=clamp(G.vy,-150,110);G.h+=G.vy*dt;G.x+=G.vx*dt;
+ if(G.h<=0){if(G.vy<-60){low();say('gsay','Bump! That was a hard landing, but you can take off again.')}G.h=0;G.vy=Math.max(0,G.vy)}
+ for(const r of G.rings)if(!r.hit){if(Math.abs(r.x-G.x)<26&&Math.abs(r.h-G.h)<66){r.hit=1;G.got++;draw();if(G.got>=5){yay();G.end=1;say('gsay','Five rings! You made speed, tilted the wing and bent the air. You are a pilot, Captain!')}else{tone(880,.25,1320,'triangle');say('gsay',G.got+' down, '+(5-G.got)+' to go!')}}else if(G.x>r.x+200){r.x=Math.max(...G.rings.map(q=>q.hit?0:q.x),G.x+500)+650;draw()}}
+ if(!G.end){if(al>16&&G.vx>20&&(G.h>0))say('gsay','Too steep! The wing has lost its smooth air. Point the nose down.');else if(!G.h&&G.vx>165&&G.n<4)say('gsay','Fast enough! Now tilt the nose up a little.');else if(!G.h&&G.vx<4&&T<20&&G.x<50)say('gsay','Push the power up to roll down the runway.');else if(!G.h&&G.vx<150&&G.n>8)say('gsay','Not fast enough yet. A slow wing can’t make much lift. More power!');else if(G.h>40&&$('gsay').textContent[0]==='F')say('gsay','You are flying! Steer through the gold rings.')}
+ const cx=230-G.x;$('gw').setAttribute('transform',`translate(${cx} 0)`);$('gfar').setAttribute('transform',`translate(${-(G.x*.2)%690} 0)`);
+ $('gpl').setAttribute('transform',`translate(230 ${547-G.h}) rotate(${-G.n+(al>16&&G.h?Math.sin(performance.now()/40)*2:0)})`)};
+
+/* the sea */
+$('sea').innerHTML=sky('sk10','#8fe0e4','#d9f7ef',90)+`<defs><linearGradient id="dp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c9fc4"/><stop offset="1" stop-color="#0d3f7c"/></linearGradient></defs><path d="M-900 96q65-24 130 0${'t130 0'.repeat(20)}V760H-900z" fill="url(#dp)"/><rect x="-900" y="750" width="2600" height="800" fill="#0d3f7c"/><path d="M560 96l40-60 70-20 70 40 200 40v60q-160 70-280 30t-100-90z" fill="#fff"/><path d="M560 96h400v60q-160 70-280 30T560 96z" fill="#a5e3f2"/><path d="M-900 660q200-60 500-10t500-10 500 20 1100-30v200H-900z" fill="#e9c48b"/><path d="M120 650q-30-60 0-110 26 50 10 110zM160 655q0-50 40-80 0 50-20 82z" fill="#ff6b57"/>
+ <g id="fish"></g><g id="bub"></g><g id="sol"><g transform="scale(1.02)"><path d="M-118 4l-34-18 6 20-8 18 38-10z" fill="#f08a1d"/><path d="M-120 2C-80-46 20-50 70-34c34 2 50 18 50 32S100 34 66 34C10 48-80 40-120 2z" fill="#24365f"/><path d="M-100 8C-50 26 20 14 60 10c20-2 40 4 52 2-6 14-24 22-46 22C10 48-66 40-100 8z" fill="#fff6df"/><path d="M116-10l36 10-36 9z" fill="#ffa42b"/><circle cx="92" cy="-10" r="6" fill="#fff"/><circle cx="94" cy="-10" r="3.4" fill="${INK}"/><path d="M46-38q14 36 0 76" stroke="#e8412f" stroke-width="13" fill="none"/><g id="fl"><path d="M22-4q-30 70-74 76 4-46 38-82z" fill="${INK}"/></g></g></g>`;
+const so={x:250,y:330,tx:250,ty:330,d:1,a:0,p:0},FC=['#ffc936','#ff8a5c','#ffd9e2','#ffc936','#ff8a5c'],fish=[...Array(5)].map((_,i)=>({x:120+i*140,y:220+(i*137)%360,c:FC[i],s:i})),bub=[];let ate=0,stt=0;
+$('seaart').onpointerdown=e=>{const[x,y]=svgP($('sea'),e);so.tx=clamp(x,60,740);so.ty=clamp(y,170,600);tone(200,.3,420,'sine',.08)};
+ticks[10]=dt=>{stt+=dt;const dx=so.tx-so.x,dy=so.ty-so.y,m=Math.hypot(dx,dy),v=Math.min(330,m*2.4);if(m>3){so.x+=dx/m*v*dt;so.y+=dy/m*v*dt;if(Math.abs(dx)>14)so.d=Math.sign(dx)}
+ so.p+=dt*(2+v*.045);const A=m>14?Math.atan2(dy,Math.abs(dx))/D*.7:0;so.a+=(A-so.a)*Math.min(1,dt*6);$('sol').setAttribute('transform',`translate(${so.x} ${so.y+Math.sin(stt*1.5)*5}) scale(${so.d*.8} .8) rotate(${so.a})`);$('fl').setAttribute('transform',`translate(10 0) scale(1 ${Math.sin(so.p)*.9+.05}) translate(-10 0)`);
+ if(v>60&&Math.random()<dt*22)bub.push({x:so.x-so.d*50,y:so.y+20,r:4+Math.random()*7,l:1.4});for(let i=bub.length;i--;){const b=bub[i];b.y-=70*dt;b.x-=so.d*40*dt;if((b.l-=dt)<0)bub.splice(i,1)}
+ $('bub').innerHTML=bub.map(b=>`<circle cx="${b.x}" cy="${b.y}" r="${b.r}" fill="#d9f7ff" opacity="${b.l/2}"/>`).join('');
+ for(const f of fish){f.x+=(26+f.s*9)*dt;if(f.x>880)f.x=-80;if(m>3&&Math.hypot(f.x-so.x-so.d*70,f.y-so.y)<52){f.x=-80-f.s*50;f.y=200+Math.random()*380;ate++;pop();say('ssay',ate>4?'What a flyer! Olive’s wings push the water, and the water pushes Olive. It is the same big idea as an airplane.':`Gulp! ${ate} fish. Look how her wings push the water.`)}}
+ $('fish').innerHTML=fish.map(f=>`<g transform="translate(${f.x} ${f.y+Math.sin(stt*2+f.s)*8})"><path d="M-24 0l-20-14v28z" fill="${f.c}"/><ellipse rx="28" ry="15" fill="${f.c}"/><circle cx="15" cy="-3" r="3.5" fill="${INK}"/></g>`).join('')};
+
+/* while a finger is steering something, the page must not slide */
+document.querySelectorAll('.art.zone').forEach(z=>z.addEventListener('touchmove',e=>e.preventDefault(),{passive:false}));
+
+/* ---------- turning pages ---------- */
+const bk=$('book'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+$('way').innerHTML=`<svg viewBox="-200 -130 400 260">${plane(0,0,.95)}</svg>`;
+const TT='speechSynthesis'in window;const hush=()=>{if(TT){speechSynthesis.cancel();$('read').textContent='Read to me'}};
+const show=i=>{cur=i;$('way').firstElementChild.style.left=`${6+i/(pages.length-1)*88}%`;$('prev').disabled=!i;$('next').disabled=i===pages.length-1;$('num').textContent=`Page ${i+1} of ${pages.length}`;pages.forEach((p,j)=>p.inert=j!==i);hush()};
+const go=i=>{i=clamp(i,0,pages.length-1);if(i===cur)return;tone(420,.12,300);bk.scrollTo({left:i*bk.clientWidth,behavior:calm?'auto':'smooth'})};
+$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);$('start').onclick=()=>go(1);
+bk.addEventListener('scroll',()=>{const i=clamp(Math.round(bk.scrollLeft/bk.clientWidth),0,pages.length-1);if(i!==cur&&!sizing)show(i)},{passive:true});
+let sizing=0;const bro=new ResizeObserver(()=>{clearTimeout(sizing);sizing=setTimeout(()=>sizing=0,250);bk.scrollTo({left:cur*bk.clientWidth,behavior:'instant'});$('cover').setAttribute('viewBox',bk.clientWidth<bk.clientHeight?'500 0 600 800':'0 0 1200 800')});bro.observe(bk);
+addEventListener('keydown',e=>{if(e.target.matches('input'))return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+$('snd').onclick=()=>{sound=!sound;$('snd').textContent=sound?'Sound on':'Sound off';$('snd').setAttribute('aria-pressed',sound);if(!sound)hush();pop()};
+if(TT){$('read').hidden=false;$('read').onclick=()=>{if(speechSynthesis.speaking)return hush();const t=[...pages[cur].querySelectorAll('h1,h2,.t p,.txt>p')].map(e=>e.innerText.trim()).join('. ');const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.88;u.onend=u.onerror=()=>$('read').textContent='Read to me';speechSynthesis.cancel();speechSynthesis.speak(u);$('read').textContent='Stop'}}
+show(0);
+let last=0;const frame=t=>{const dt=Math.min(.05,(t-last)/1000||0);last=t;ticks[cur]?.(dt);requestAnimationFrame(frame)};
+for(const k in ticks)ticks[k](.001);requestAnimationFrame(frame);
+}
+</script></body></html>
